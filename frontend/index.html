@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoDrive-Braking</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar panel">
+        <div>
+          <p class="eyebrow">AutoDrive-Braking</p>
+          <h1>元宇宙自动驾驶制动安全距离模拟与测试系统</h1>
+          <p class="subtitle">
+            配置车辆与环境参数，比较不同制动算法，并在 2D Canvas 中观察制动过程。
+          </p>
+        </div>
+        <div class="topbar-meta">
+          <span class="chip">FastAPI API</span>
+          <span class="chip">Canvas 2D</span>
+          <span class="chip">Classic / Weighted / Segmented</span>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel scene-panel">
+          <div class="panel-header">
+            <div>
+              <h2>场景视图</h2>
+              <p>车辆从左向右行驶，预览线表示当前算法的安全制动距离。</p>
+            </div>
+            <div id="sceneStateBadge" class="state-badge">IDLE</div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="sceneCanvas" width="1200" height="450"></canvas>
+          </div>
+          <div class="scene-legend">
+            <span><i class="legend legend-car"></i>自车</span>
+            <span><i class="legend legend-obstacle"></i>障碍物</span>
+            <span><i class="legend legend-safe"></i>安全停止</span>
+            <span><i class="legend legend-risk"></i>碰撞风险</span>
+          </div>
+        </section>
+
+        <aside class="panel control-panel">
+          <div class="panel-header">
+            <div>
+              <h2>参数面板</h2>
+              <p>任意参数变化后会自动调用后端重新计算。</p>
+            </div>
+          </div>
+
+          <section class="control-section">
+            <h3>预设场景</h3>
+            <div id="scenarioButtons" class="scenario-buttons"></div>
+          </section>
+
+          <section class="control-section">
+            <h3>算法选择</h3>
+            <label class="field">
+              <span>当前算法</span>
+              <select id="algorithmSelect"></select>
+            </label>
+          </section>
+
+          <section class="control-section">
+            <h3>行驶参数</h3>
+            <label class="field">
+              <span>车速</span>
+              <div class="range-row">
+                <input id="velocityInput" type="range" min="0" max="200" step="1" />
+                <strong id="velocityValue">0 km/h</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>路况</span>
+              <select id="roadConditionSelect"></select>
+            </label>
+            <label class="field">
+              <span>坡度</span>
+              <div class="range-row">
+                <input id="slopeInput" type="range" min="-30" max="30" step="0.5" />
+                <strong id="slopeValue">0%</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>障碍物距离</span>
+              <div class="range-row">
+                <input
+                  id="obstacleDistanceInput"
+                  type="range"
+                  min="5"
+                  max="200"
+                  step="1"
+                />
+                <strong id="obstacleDistanceValue">0 m</strong>
+              </div>
+            </label>
+          </section>
+
+          <section class="control-section">
+            <h3>轮胎与车辆</h3>
+            <label class="field">
+              <span>轮胎类型</span>
+              <select id="tireTypeSelect"></select>
+            </label>
+            <label class="field">
+              <span>轮胎磨损</span>
+              <div class="range-row">
+                <input id="tireWearInput" type="range" min="0" max="100" step="1" />
+                <strong id="tireWearValue">0%</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>反应时间</span>
+              <div class="range-row">
+                <input
+                  id="reactionTimeInput"
+                  type="range"
+                  min="0.05"
+                  max="2.0"
+                  step="0.01"
+                />
+                <strong id="reactionTimeValue">0.30 s</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>车辆质量</span>
+              <input id="massInput" type="number" min="800" max="5000" step="50" />
+            </label>
+            <label class="field">
+              <span>额外载重</span>
+              <div class="range-row">
+                <input id="loadInput" type="range" min="0" max="3000" step="10" />
+                <strong id="loadValue">0 kg</strong>
+              </div>
+            </label>
+            <label class="field checkbox-field">
+              <span>ABS</span>
+              <input id="absInput" type="checkbox" checked />
+            </label>
+          </section>
+
+          <section class="control-section">
+            <h3>环境条件</h3>
+            <label class="field">
+              <span>天气</span>
+              <select id="weatherSelect"></select>
+            </label>
+            <label class="field">
+              <span>温度</span>
+              <div class="range-row">
+                <input id="temperatureInput" type="range" min="-20" max="50" step="1" />
+                <strong id="temperatureValue">0°C</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>能见度</span>
+              <div class="range-row">
+                <input id="visibilityInput" type="range" min="10" max="1000" step="10" />
+                <strong id="visibilityValue">0 m</strong>
+              </div>
+            </label>
+            <label class="field">
+              <span>安全余量</span>
+              <div class="range-row">
+                <input id="safetyMarginInput" type="range" min="0" max="10" step="0.5" />
+                <strong id="safetyMarginValue">0 m</strong>
+              </div>
+            </label>
+          </section>
+
+          <section class="control-section">
+            <h3>控制</h3>
+            <div class="button-grid">
+              <button id="startButton" class="primary">开始</button>
+              <button id="pauseButton">暂停</button>
+              <button id="resetButton">重置</button>
+              <button id="compareButton">批量对比</button>
+              <button id="exportButton">导出 JSON</button>
+            </div>
+            <p id="resultMessage" class="result-message">系统准备中…</p>
+          </section>
+        </aside>
+      </main>
+
+      <section class="panel status-panel">
+        <div class="panel-header">
+          <div>
+            <h2>实时数据栏</h2>
+            <p>包含算法结果与动画中的即时状态。</p>
+          </div>
+        </div>
+        <div class="status-grid">
+          <article class="metric-card">
+            <span>状态</span>
+            <strong id="metricState">IDLE</strong>
+          </article>
+          <article class="metric-card">
+            <span>实时速度</span>
+            <strong id="metricSpeed">0 km/h</strong>
+          </article>
+          <article class="metric-card">
+            <span>安全制动距离</span>
+            <strong id="metricSafeDistance">0 m</strong>
+          </article>
+          <article class="metric-card">
+            <span>纯制动距离</span>
+            <strong id="metricBrakeDistance">0 m</strong>
+          </article>
+          <article class="metric-card">
+            <span>反应距离</span>
+            <strong id="metricReactionDistance">0 m</strong>
+          </article>
+          <article class="metric-card">
+            <span>平均减速度</span>
+            <strong id="metricDeceleration">0 m/s²</strong>
+          </article>
+          <article class="metric-card">
+            <span>障碍物余距</span>
+            <strong id="metricObstacle">0 m</strong>
+          </article>
+          <article class="metric-card">
+            <span>风险等级</span>
+            <strong id="metricRisk">safe</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel compare-panel">
+        <div class="panel-header">
+          <div>
+            <h2>批量对比表格</h2>
+            <p>预设场景会使用全部算法进行一次批量测试。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="batchResultsTable">
+            <thead>
+              <tr>
+                <th>场景</th>
+                <th>Classic</th>
+                <th>Weighted</th>
+                <th>Segmented</th>
+                <th>风险</th>
+              </tr>
+            </thead>
+            <tbody id="batchResultsBody">
+              <tr>
+                <td colspan="5" class="empty-cell">点击“批量对比”生成对比结果。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "dry_asphalt": {
+    "name_zh": "干燥沥青",
+    "base_mu": 0.8,
+    "color": "#6e7683"
+  },
+  "wet_asphalt": {
+    "name_zh": "潮湿沥青",
+    "base_mu": 0.6,
+    "color": "#485564"
+  },
+  "water": {
+    "name_zh": "积水路面",
+    "base_mu": 0.4,
+    "color": "#35617d"
+  },
+  "ice": {
+    "name_zh": "冰面",
+    "base_mu": 0.1,
+    "color": "#b6d7ea"
+  },
+  "snow": {
+    "name_zh": "雪地",
+    "base_mu": 0.25,
+    "color": "#e6eef2"
+  },
+  "gravel": {
+    "name_zh": "沙石路",
+    "base_mu": 0.45,
+    "color": "#9a8f73"
+  },
+  "mud": {
+    "name_zh": "泥土地",
+    "base_mu": 0.5,
+    "color": "#70543a"
+  }
+}

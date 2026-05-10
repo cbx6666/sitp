@@ -1,0 +1,128 @@
+{
+  "city_dry": {
+    "name": "city_dry",
+    "name_zh": "城市干燥",
+    "description": "城市道路基准制动场景。",
+    "params": {
+      "velocity": 50,
+      "road_condition": "dry_asphalt",
+      "slope": 0,
+      "tire_type": "all_season",
+      "tire_wear": 10,
+      "reaction_time": 0.25,
+      "mass": 1500,
+      "load": 100,
+      "has_abs": true,
+      "weather": "clear",
+      "temperature": 22,
+      "visibility": 500,
+      "obstacle_distance": 45,
+      "safety_margin": 3
+    }
+  },
+  "rain_wet": {
+    "name": "rain_wet",
+    "name_zh": "雨天湿滑",
+    "description": "重雨下湿滑路面，制动距离显著增长。",
+    "params": {
+      "velocity": 60,
+      "road_condition": "wet_asphalt",
+      "slope": 0,
+      "tire_type": "all_season",
+      "tire_wear": 20,
+      "reaction_time": 0.3,
+      "mass": 1550,
+      "load": 120,
+      "has_abs": true,
+      "weather": "heavy_rain",
+      "temperature": 12,
+      "visibility": 180,
+      "obstacle_distance": 55,
+      "safety_margin": 4
+    }
+  },
+  "ice_snow": {
+    "name": "ice_snow",
+    "name_zh": "冰雪路面",
+    "description": "冰雪混合路面需要极长制动距离。",
+    "params": {
+      "velocity": 30,
+      "road_condition": "ice",
+      "slope": 0,
+      "tire_type": "winter",
+      "tire_wear": 15,
+      "reaction_time": 0.32,
+      "mass": 1500,
+      "load": 50,
+      "has_abs": true,
+      "weather": "snow",
+      "temperature": -8,
+      "visibility": 120,
+      "obstacle_distance": 45,
+      "safety_margin": 5
+    }
+  },
+  "highway_emergency": {
+    "name": "highway_emergency",
+    "name_zh": "高速紧急",
+    "description": "高速路突发障碍物时的紧急制动。",
+    "params": {
+      "velocity": 120,
+      "road_condition": "dry_asphalt",
+      "slope": 0,
+      "tire_type": "summer",
+      "tire_wear": 20,
+      "reaction_time": 0.18,
+      "mass": 1600,
+      "load": 80,
+      "has_abs": true,
+      "weather": "clear",
+      "temperature": 28,
+      "visibility": 600,
+      "obstacle_distance": 90,
+      "safety_margin": 5
+    }
+  },
+  "downhill_braking": {
+    "name": "downhill_braking",
+    "name_zh": "下坡制动",
+    "description": "下坡叠加湿滑路面，制动安全余量更小。",
+    "params": {
+      "velocity": 60,
+      "road_condition": "wet_asphalt",
+      "slope": -8,
+      "tire_type": "all_season",
+      "tire_wear": 25,
+      "reaction_time": 0.28,
+      "mass": 1700,
+      "load": 180,
+      "has_abs": true,
+      "weather": "light_rain",
+      "temperature": 10,
+      "visibility": 220,
+      "obstacle_distance": 50,
+      "safety_margin": 4
+    }
+  },
+  "heavy_truck": {
+    "name": "heavy_truck",
+    "name_zh": "重载货车",
+    "description": "高质量重载车辆的保守制动估算。",
+    "params": {
+      "velocity": 70,
+      "road_condition": "dry_asphalt",
+      "slope": 0,
+      "tire_type": "all_season",
+      "tire_wear": 30,
+      "reaction_time": 0.35,
+      "mass": 3500,
+      "load": 1200,
+      "has_abs": true,
+      "weather": "clear",
+      "temperature": 18,
+      "visibility": 400,
+      "obstacle_distance": 80,
+      "safety_margin": 6
+    }
+  }
+}

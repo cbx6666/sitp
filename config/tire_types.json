@@ -1,0 +1,50 @@
+{
+  "summer": {
+    "name_zh": "夏季胎",
+    "road_factors": {
+      "dry_asphalt": 1.0,
+      "wet_asphalt": 0.9,
+      "water": 0.78,
+      "ice": 0.25,
+      "snow": 0.3,
+      "gravel": 0.82,
+      "mud": 0.75
+    }
+  },
+  "winter": {
+    "name_zh": "冬季胎",
+    "road_factors": {
+      "dry_asphalt": 0.93,
+      "wet_asphalt": 0.92,
+      "water": 0.8,
+      "ice": 0.82,
+      "snow": 0.9,
+      "gravel": 0.78,
+      "mud": 0.72
+    }
+  },
+  "all_season": {
+    "name_zh": "全季胎",
+    "road_factors": {
+      "dry_asphalt": 0.95,
+      "wet_asphalt": 0.9,
+      "water": 0.82,
+      "ice": 0.55,
+      "snow": 0.68,
+      "gravel": 0.8,
+      "mud": 0.76
+    }
+  },
+  "track": {
+    "name_zh": "赛道胎",
+    "road_factors": {
+      "dry_asphalt": 1.08,
+      "wet_asphalt": 0.75,
+      "water": 0.55,
+      "ice": 0.18,
+      "snow": 0.12,
+      "gravel": 0.6,
+      "mud": 0.5
+    }
+  }
+}
